@@ -3,6 +3,7 @@ import { calendarViewModel } from './calendar/index.js';
 import { galleryViewModel } from './gallery/index.js';
 import { kanbanViewModel } from './kanban/index.js';
 import { tableViewModel } from './table/index.js';
+import { wallViewModel } from './wall/index.js';
 
 const headerToCalendarCard = (header?: { titleColumn?: string }) => ({
   titleColumnId: header?.titleColumn,
@@ -64,5 +65,39 @@ export const viewConverts = [
     filter: data.filter,
     sort: data.sort,
     header: data.header,
+  })),
+  createViewConvert(tableViewModel, wallViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+    layoutMode: 'wall' as const,
+  })),
+  createViewConvert(kanbanViewModel, wallViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+    layoutMode: 'wall' as const,
+  })),
+  createViewConvert(wallViewModel, tableViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+  })),
+  createViewConvert(wallViewModel, kanbanViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+  })),
+  createViewConvert(galleryViewModel, wallViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+    layoutMode: 'wall' as const,
+  })),
+  createViewConvert(wallViewModel, galleryViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+    layoutMode: 'gallery' as const,
   })),
 ];
