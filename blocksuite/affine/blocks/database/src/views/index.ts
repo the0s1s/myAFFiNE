@@ -6,6 +6,7 @@ export const databaseBlockViews: ViewMeta[] = [
   viewPresets.kanbanViewMeta,
   viewPresets.calendarViewMeta,
   viewPresets.galleryViewMeta,
+  viewPresets.wallViewMeta,
 ];
 
 export const databaseBlockViewMap = Object.fromEntries(
