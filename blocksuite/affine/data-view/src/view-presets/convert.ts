@@ -1,5 +1,6 @@
 import { createViewConvert } from '../core/view/convert.js';
 import { calendarViewModel } from './calendar/index.js';
+import { galleryViewModel } from './gallery/index.js';
 import { kanbanViewModel } from './kanban/index.js';
 import { tableViewModel } from './table/index.js';
 
@@ -41,5 +42,27 @@ export const viewConverts = [
     filter: data.filter,
     sort: data.sort,
     header: calendarCardToHeader(data.card),
+  })),
+  createViewConvert(tableViewModel, galleryViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+    layoutMode: 'gallery' as const,
+  })),
+  createViewConvert(kanbanViewModel, galleryViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+    layoutMode: 'gallery' as const,
+  })),
+  createViewConvert(galleryViewModel, tableViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
+  })),
+  createViewConvert(galleryViewModel, kanbanViewModel, data => ({
+    filter: data.filter,
+    sort: data.sort,
+    header: data.header,
   })),
 ];
